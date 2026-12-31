@@ -51,6 +51,10 @@ test('check, done and the project rule', (t) => {
   assert.match(rules, /Last updated: 2026-03-10 08:00 \(Asia\/Jakarta\)/);
   assert.match(rules, /Page: https:\/\/example\.com\/a/);
   assert.match(run('2026-03-10T07:59:00Z', 'check'), /^OK/);
+  assert.deepEqual(JSON.parse(run('2026-03-10T07:59:00Z', 'status')).artifact, { url: 'https://example.com/a', version: 'v1' });
+  const config = readFileSync(join(d, '.roadmap', 'config.json'), 'utf8');
+  run('2026-03-10T01:00:00Z', 'done', 'v2');
+  assert.equal(readFileSync(join(d, '.roadmap', 'config.json'), 'utf8'), config, 'an update leaves no change for git');
   assert.match(run('2026-03-10T08:00:00Z', 'check'), /^DUE/);
   run('2026-03-10T07:59:00Z', 'init');
   run('2026-03-10T07:59:00Z', 'schedule', '20');

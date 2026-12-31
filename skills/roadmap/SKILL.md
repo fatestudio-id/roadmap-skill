@@ -12,6 +12,8 @@ One page that tells a project owner where things stand. A script does everything
 
 Script (Node 18+, no dependencies): `node "${CLAUDE_SKILL_DIR}/scripts/roadmap.mjs" <command> --dir "<project folder>"`
 
+If the project's rule (the "Roadmap page" section in `CLAUDE.md` or `CLAUDE.local.md`) already holds a `--dir`, use that same folder. It can be below the folder this session works in.
+
 If `${CLAUDE_SKILL_DIR}` was not replaced with a path, use the folder this file is in.
 
 ## What to do

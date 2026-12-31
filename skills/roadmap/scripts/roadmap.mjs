@@ -224,7 +224,7 @@ export function main(argv, now = Date.now()) {
     config.rules ??= pickRules(root);
     mkdirSync(dir, { recursive: true });
     save(file, config);
-    if (!existsSync(join(dir, '.gitignore'))) writeFileSync(join(dir, '.gitignore'), 'roadmap.html\n');
+    if (!existsSync(join(dir, '.gitignore'))) writeFileSync(join(dir, '.gitignore'), 'roadmap.html\nstate.json\n');
     if (!existsSync(join(root, config.rules))) keepPrivate(root, config.rules);
     writeRules(root, config);
     return `${fresh ? 'Set up' : 'Refreshed'} ${dir}\nRule written to ${join(root, config.rules)}\n${existsSync(join(dir, 'data.json')) ? 'data.json kept as it was' : 'Next: write .roadmap/data.json, then run build'}`;
@@ -252,8 +252,8 @@ export function main(argv, now = Date.now()) {
     case 'done': {
       if (!existsSync(join(dir, 'roadmap.html'))) throw new Error('Nothing built yet. Run build first.');
       if (!readRules(root, config).block) throw new Error(`The rule is not in ${config.rules}. Run init to put it back.`);
-      if (args[0] || o.url) config.artifact = { ...config.artifact, ...(o.url && { url: o.url }), ...(args[0] && { version: args[0] }) };
-      store();
+      if (o.url) { config.artifact = { url: o.url }; store(); }
+      if (args[0]) save(join(dir, 'state.json'), { version: args[0] });
       const t = clock(now, config.timezone);
       writeRules(root, config, t);
       return `Recorded ${t} (${config.timezone})`;
@@ -298,6 +298,7 @@ export function main(argv, now = Date.now()) {
     }
     case 'status': {
       const r = readRules(root, config);
+      if (config.artifact && existsSync(join(dir, 'state.json'))) config.artifact.version = json(join(dir, 'state.json')).version;
       return JSON.stringify({ root, ...config, rulesFile: r.file, ruleActive: !!r.block, lastUpdated: r.last }, null, 2);
     }
     case 'off': {

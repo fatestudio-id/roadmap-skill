@@ -50,7 +50,7 @@ If git tracks your `CLAUDE.md`, the rule goes into `CLAUDE.local.md` and is kept
 
 - `.roadmap/data.json`: what the page says. You can edit it by hand.
 - `.roadmap/config.json`: name, language, palette, logo and schedule.
-- `.roadmap/roadmap.html`: the page, one self-contained file. It is ignored by git.
+- `.roadmap/roadmap.html`: the page, one self-contained file. It is ignored by git, and so is `state.json`, which holds the artifact's version.
 
 If Claude has a tool for artifacts, the page also becomes a claude.ai artifact, and later updates go to the same link. Otherwise, open the HTML file in a browser. The script itself makes no network requests.
 
