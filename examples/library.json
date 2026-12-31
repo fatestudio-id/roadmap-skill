@@ -1,0 +1,15 @@
+{
+  "headline": "Borrowing works. Now getting ready for the first library.",
+  "summary": "Members can search, reserve and return books. What is left before the pilot is mostly testing on real shelves and a few decisions.",
+  "stages": [
+    { "name": "Catalogue", "when": "Done 12 February", "items": [["Search by title and author", "done"], ["Scan a barcode to add a book", "done"], ["Import from a spreadsheet", "done"], ["Book covers", "done"]] },
+    { "name": "Borrowing", "when": "Done 30 March", "items": [["Borrow and return", "done"], ["Reservations", "done"], ["Reminder emails", "done"], ["Late returns list", "done"], ["Shelf labels", "done"], ["Receipt printing", "todo"]] },
+    { "name": "Pilot", "when": "Planned for 1 June", "items": [["Staff accounts", "done"], ["Nightly backup", "done"], ["Opening hours and holidays", "doing"], ["Try it on real shelves", "waiting"], ["Choose the pilot library", "waiting"], ["Printed guide for staff", "todo"], ["Open sign-up for members", "todo"]] },
+    { "name": "More branches", "when": "After the pilot", "items": [["Move books between branches", "todo"], ["Reports per branch", "todo"], ["Shared membership", "todo"]] }
+  ],
+  "waiting": [["Try it on real shelves", "One afternoon with a scanner and about fifty books is enough."], ["Choose the pilot library", "It decides the opening hours and the language of the printed guide."]],
+  "next": ["Finish opening hours and holidays", "Write the printed guide for staff"],
+  "dates": [["20 May", "Last day to choose the pilot library"], ["1 June", "Pilot starts"]],
+  "recent": [["28 Apr", "Backup runs every night"], ["24 Apr", "Staff can sign in with their own account"], ["30 Mar", "Shelf labels can be printed"]],
+  "later": ["Mobile app", "Paying fines online"]
+}
